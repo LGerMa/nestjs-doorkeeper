@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.3] - 2026-12-27
+
+### Security
+- Fixed a regular expression denial of service (ReDoS) in `deviceFrom`. A crafted `User-Agent` header could block the Node.js process for many seconds, without authentication, through the built-in `register`, `login` and `refresh` routes. All users should upgrade. Reported by F1Security Team HLML (@HLMLSAMDO)
+
+### Added
+- `SECURITY.md` with instructions for reporting vulnerabilities privately
+- `npm test` script with regression tests for device parsing
+
+---
+
 ## [1.0.2] - 2026-04-07
 
 ### Added
