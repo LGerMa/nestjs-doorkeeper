@@ -109,7 +109,9 @@ function parseDeviceName(ua: string): string | null {
   if (/macintosh/i.test(ua)) return "Mac";
 
   if (/android/i.test(ua)) {
-    const pattern = /android[\s/][\d.]+;\s*(?:wv;\s*)?([^;)]+?)\s*(?:build|bui)[/\s)]/i;
+    // The captured name must not start or end with whitespace: if it can overlap the
+    // surrounding \s*, long whitespace runs cause catastrophic backtracking (ReDoS).
+    const pattern = /android[\s/][\d.]+;\s*(?:wv;\s*)?((?!\s)[^;)]+?(?<!\s)|(?<=\s)(?=bui))\s*(?:build|bui)[/\s)]/i;
     const match = pattern.exec(ua);
     return match ? match[1].trim() : "Android Device";
   }

@@ -1,6 +1,6 @@
 {
   "name": "@lgerma/nestjs-doorkeeper",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Drop-in NestJS authentication library with JWT, refresh tokens, session tracking, and device detection — inspired by Rails Doorkeeper",
   "keywords": [
     "nestjs",
@@ -68,6 +68,7 @@
     "build": "tsup",
     "build:watch": "tsup --watch",
     "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
